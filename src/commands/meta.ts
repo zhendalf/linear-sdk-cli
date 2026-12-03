@@ -714,10 +714,8 @@ Example: linear auth rename old-workspace new-workspace --json`,
           if (o.source === "none") return "default";
           return o.path ? `${o.source}: ${o.path}` : o.source;
         };
-        const show = (
-          key: keyof typeof c.origins,
-          value: string | undefined,
-        ): string | undefined => (value === undefined ? undefined : `${value}  (${from(key)})`);
+        const show = (key: keyof typeof c.origins, value: string | undefined): string | undefined =>
+          value === undefined ? undefined : `${value}  (${from(key)})`;
         ctx.output.detail(
           {
             apiKey: redactKey(c.apiKey),
