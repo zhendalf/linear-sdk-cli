@@ -171,7 +171,7 @@ describe("resolveConfig precedence", () => {
     expect(resolveConfig({ env: baseEnv() }).apiKeySource).toBe("none");
   });
 
-  it("resolves an OAuth access token without treating it as an API key", () => {
+  it("resolves an OAuth access token without treating it as an API key", async () => {
     const cfg = resolveConfig({ env: baseEnv({ LINEAR_ACCESS_TOKEN: "oauth_access_1234" }) });
     expect(cfg).toMatchObject({
       accessToken: "oauth_access_1234",
@@ -181,8 +181,22 @@ describe("resolveConfig precedence", () => {
       credentialWorkspace: undefined,
     });
 
-    const client = createClient(cfg) as any;
-    expect(client.options.headers.Authorization).toBe("Bearer oauth_access_1234");
+    // Assert on the header the client actually sends, not on SDK-internal option
+    // shape: newer @linear/sdk versions keep the credential out of `client.options`
+    // and inject it via an internal fetch wrapper instead.
+    const client = createClient(cfg);
+    const savedFetch = globalThis.fetch;
+    const authHeaders: (string | null)[] = [];
+    globalThis.fetch = (async (_url, init) => {
+      authHeaders.push(new Headers(init?.headers).get("Authorization"));
+      return Response.json({ data: { viewer: { id: "user-1", name: "Ada" } } });
+    }) as typeof fetch;
+    try {
+      await client.viewer;
+    } finally {
+      globalThis.fetch = savedFetch;
+    }
+    expect(authHeaders).toEqual(["Bearer oauth_access_1234"]);
   });
 
   it("lets an explicit credential flag override an ambient credential of the other kind", () => {

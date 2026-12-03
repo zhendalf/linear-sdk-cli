@@ -163,13 +163,17 @@ const EXCLUDED: Array<{ pattern: RegExp; reason: string }> = [
     reason: "admin/enterprise (raw api only)",
   },
   {
-    pattern: /integration|airbyte|trackAnonymousEvent|imageUpload|importFile|issueImport/i,
+    pattern: /integration|airbyte|trackAnonymousEvent|imageUpload|importFile|issueImport|jira/i,
     reason: "integration/import (raw api only)",
   },
   {
     pattern:
       /release|customer|agent|emoji|template|timeSchedule|triage|pushSubscription|customView|gitAutomation|entityExternalLink|notificationSubscription|viewPreferences|slaConfig|auditEntr|semanticSearch|externalUser|contact|csvExport/i,
     reason: "specialized/raw api only",
+  },
+  {
+    pattern: /^deleteFileUploadDangerously$/,
+    reason: "destructive/last-resort (raw api only)",
   },
 ];
 
