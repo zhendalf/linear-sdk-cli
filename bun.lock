@@ -6,7 +6,7 @@
       "name": "linear-sdk-cli",
       "dependencies": {
         "@inquirer/prompts": "^8.8.1",
-        "@linear/sdk": "^98.0.0",
+        "@linear/sdk": "^104.1.0",
         "commander": "^15.1.0",
         "graphql": "^17.1.0",
         "picocolors": "^1.1.1",
@@ -56,7 +56,7 @@
 
     "@inquirer/type": ["@inquirer/type@4.3.1", "", { "peerDependencies": { "@types/node": ">=18" }, "optionalPeers": ["@types/node"] }, "sha512-WzfM7UPG5F8fhKPey5pTkAZQrGcGjOHbm6YLotuDdiuAkXEHiHSZh59yNeZs4RyrMHcZEZrl+GOcuLzzfLKJqg=="],
 
-    "@linear/sdk": ["@linear/sdk@98.0.0", "", { "dependencies": { "@graphql-typed-document-node/core": "^3.2.0" } }, "sha512-DRakJJiGe4QE2tc49+XQVE0lyeR9CUHJTpCPsx5291LsmDaMvhP8+beCgXQQ7jET+OshHEm2BYtMx6EUt9ZR8Q=="],
+    "@linear/sdk": ["@linear/sdk@104.1.0", "", { "dependencies": { "@graphql-typed-document-node/core": "^3.2.0" } }, "sha512-9xXN9QD2GO86QFo+ABDV/UmtaZZ4/FvLwl9p88no/eCHpL0R7EKkB84JHa1187tmyQqRzIRxP22rjB+DezY3XQ=="],
 
     "@oxfmt/binding-android-arm-eabi": ["@oxfmt/binding-android-arm-eabi@0.73.0", "", { "os": "android", "cpu": "arm" }, "sha512-dhunAdMbi/4o0Y66/+Wl6rpsNqpvE4i26Qw6bB77A97L2lJoktWg6m+X9QOon8iOEEqzD9rEZqFi5uZ4oIzhCA=="],
 

@@ -71,7 +71,7 @@
   },
   "dependencies": {
     "@inquirer/prompts": "^8.8.1",
-    "@linear/sdk": "^98.0.0",
+    "@linear/sdk": "^104.1.0",
     "commander": "^15.1.0",
     "graphql": "^17.1.0",
     "picocolors": "^1.1.1",
