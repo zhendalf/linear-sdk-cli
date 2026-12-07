@@ -4,6 +4,12 @@ Release Please generates this file from Conventional Commits. Feature and fix pu
 not edit it directly; their squash-commit titles are the release-note source of truth. This project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.4](https://github.com/zhendalf/linear-sdk-cli/compare/v0.9.3...v0.9.4) (2026-12-07)
+
+### Bug Fixes
+
+- **deps:** update @linear/sdk to 104.1.0 ([#117](https://github.com/zhendalf/linear-sdk-cli/issues/117)) ([958d9f4](https://github.com/zhendalf/linear-sdk-cli/commit/958d9f43e41eb14aac333eaca66ba2d2b6a28ed3))
+
 ## [0.9.3](https://github.com/zhendalf/linear-sdk-cli/compare/v0.9.2...v0.9.3) (2026-10-29)
 
 ### Bug Fixes
